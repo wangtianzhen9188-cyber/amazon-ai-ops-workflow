@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 800" width="100%" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="920" height="800" fill="#ffffff"/>
+  <rect x="0" y="0" width="920" height="800" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 标题 -->
+  <text x="460" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">亚马逊 AI 运营体检工作流 — 系统架构</text>
+  <text x="460" y="50" text-anchor="middle" font-size="13" fill="#64748b">紫鸟只读采集 → 快照 → 质量门禁 → AI 诊断 → 规则守卫 → 受控动作 / 日报</text>
+
+  <!-- ① 前端 -->
+  <rect x="90" y="58" width="440" height="52" rx="10" fill="#eef4ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="118" cy="84" r="11" fill="#3b82f6"/>
+  <text x="118" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="140" y="80" font-size="14" font-weight="600" fill="#1e293b">前端 React 工作台（src/）</text>
+  <text x="140" y="98" font-size="11.5" fill="#475569">监控 / 审计 / Listing 文案 / 紫鸟工作流 / 运行时控制</text>
+
+  <!-- ② API -->
+  <rect x="90" y="134" width="440" height="52" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <circle cx="118" cy="160" r="11" fill="#6366f1"/>
+  <text x="118" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="140" y="156" font-size="14" font-weight="600" fill="#1e293b">Express API 路由（server/index.ts）</text>
+  <text x="140" y="174" font-size="11.5" fill="#475569">仅监听 127.0.0.1 · rejectCrossSiteMutation 拒绝跨站写请求 · ~40 个 /api/* 路由</text>
+
+  <!-- ③ 采集层 -->
+  <rect x="90" y="210" width="440" height="64" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+  <circle cx="118" cy="242" r="11" fill="#06b6d4"/>
+  <text x="118" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="140" y="234" font-size="14" font-weight="600" fill="#1e293b">采集层 — 紫鸟 WebDriver 只读会话</text>
+  <text x="140" y="252" font-size="11.5" fill="#475569">amazonBrowserExecutor · ziniaoService：Listing / 广告 / 库存 / Business Reports</text>
+  <text x="140" y="268" font-size="11" fill="#0e7490">（只读会话无法写回，安全边界见右侧）</text>
+
+  <!-- ④ SQLite -->
+  <rect x="90" y="298" width="440" height="64" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="118" cy="330" r="11" fill="#10b981"/>
+  <text x="118" y="335" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+  <text x="140" y="322" font-size="14" font-weight="600" fill="#1e293b">SQLite 快照层（WAL 模式）</text>
+  <text x="140" y="340" font-size="11.5" fill="#475569">每次采集生成 runId（UUID），listing / ad_target / inventory / business_report 同批次</text>
+  <text x="140" y="356" font-size="11" fill="#047857">全链路可追溯 · 数据 100% 本地存储</text>
+
+  <!-- ⑤ 门禁 -->
+  <rect x="90" y="386" width="440" height="64" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="118" cy="418" r="11" fill="#f59e0b"/>
+  <text x="118" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+  <text x="140" y="410" font-size="14" font-weight="600" fill="#1e293b">数据质量门禁（amazonDataQuality）</text>
+  <text x="140" y="428" font-size="11.5" fill="#475569">7 项检查：核心快照 / 覆盖 / 新鲜度 / 批次一致 / 真实来源 / 口径 / 成本完整</text>
+  <text x="140" y="444" font-size="11" fill="#b45309">输出能力状态：ready / limited / blocked</text>
+
+  <!-- ⑥ AI -->
+  <rect x="90" y="474" width="440" height="64" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="118" cy="506" r="11" fill="#a855f7"/>
+  <text x="118" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">6</text>
+  <text x="140" y="498" font-size="14" font-weight="600" fill="#1e293b">AI 诊断 + 规则分析</text>
+  <text x="140" y="516" font-size="11.5" fill="#475569">openaiService（兼容中转站 / Mock 模式）· amazonMonitor 确定性指标计算</text>
+  <text x="140" y="532" font-size="11" fill="#7e22ce">CTR / CVR / ACOS / TACOS / 利润率（成本完整才输出）</text>
+
+  <!-- ⑦ 守卫 -->
+  <rect x="90" y="562" width="440" height="78" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="118" cy="601" r="11" fill="#ef4444"/>
+  <text x="118" y="606" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">7</text>
+  <text x="140" y="588" font-size="14" font-weight="600" fill="#1e293b">确定性规则守卫（buildBidGuard）— 8 层校验</text>
+  <text x="140" y="606" font-size="11.5" fill="#475569">阈值继承（ASIN→店铺→全局）· 快照新鲜度 36h · 批次一致 · 动作幂等</text>
+  <text x="140" y="622" font-size="11.5" fill="#475569">效果冷却 · 单次调价 ≤10% · 连续 2 天命中 · 预检（buildBidPagePreflight）</text>
+  <text x="140" y="636" font-size="11" fill="#b91c1c">守卫通过才允许写操作，否则仅输出建议</text>
+
+  <!-- ⑧ 输出 -->
+  <rect x="90" y="664" width="440" height="96" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <circle cx="118" cy="712" r="11" fill="#14b8a6"/>
+  <text x="118" y="717" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">8</text>
+  <text x="140" y="690" font-size="14" font-weight="600" fill="#1e293b">输出动作（守卫通过后）</text>
+  <text x="140" y="710" font-size="11.5" fill="#475569">• 建议 / 报告：What-if 模拟 · Search Term 矩阵 · 根因分析</text>
+  <text x="140" y="728" font-size="11.5" fill="#475569">• 竞价写回 ≤10%：受控写回会话 + DOM 写入 + 截图审计</text>
+  <text x="140" y="746" font-size="11.5" fill="#475569">• 飞书日报：Webhook 推送，失败重试退避（5/15/60min × 3）</text>
+
+  <!-- 主链箭头 -->
+  <line x1="310" y1="110" x2="310" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="186" x2="310" y2="208" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="274" x2="310" y2="296" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="362" x2="310" y2="384" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="450" x2="310" y2="472" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="538" x2="310" y2="560" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="310" y1="640" x2="310" y2="662" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 右侧：外部系统 -->
+  <rect x="600" y="58" width="290" height="52" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="616" y="80" font-size="13" font-weight="600" fill="#334155">🔗 外部系统</text>
+  <text x="616" y="98" font-size="11.5" fill="#64748b">紫鸟浏览器 · OpenAI 兼容 API · 飞书 Webhook</text>
+
+  <!-- 右侧：安全边界 -->
+  <rect x="600" y="210" width="290" height="190" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="616" y="236" font-size="13" font-weight="600" fill="#9a3412">🛡️ 安全边界（双会话机制）</text>
+  <text x="616" y="258" font-size="11.5" fill="#475569">• 只读会话：仅采集，禁止写回</text>
+  <text x="616" y="278" font-size="11.5" fill="#475569">• 写回会话：Live 竞价调整专用</text>
+  <text x="616" y="298" font-size="11.5" fill="#475569">• 写操作先 buildBidPagePreflight 预检</text>
+  <text x="616" y="318" font-size="11.5" fill="#475569">• 唯一目标行 / 唯一输入框 / 唯一提交控件</text>
+  <text x="616" y="338" font-size="11.5" fill="#475569">• 竞价值与快照一致才允许提交</text>
+  <text x="616" y="358" font-size="11.5" fill="#475569">• 操作全程截图入库（审计留痕）</text>
+  <text x="616" y="382" font-size="11" fill="#9a3412">全部动作可配置 requiresHumanConfirmation</text>
+
+  <!-- 右侧：日志 -->
+  <rect x="600" y="474" width="290" height="80" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="616" y="500" font-size="13" font-weight="600" fill="#334155">📋 实时日志与审计</text>
+  <text x="616" y="520" font-size="11.5" fill="#64748b">emitEvent → SQLite workflow_logs 持久化</text>
+  <text x="616" y="540" font-size="11.5" fill="#64748b">WebSocket / SSE 实时推送到前端</text>
+
+  <!-- 底部标注 -->
+  <text x="460" y="782" text-anchor="middle" font-size="11" fill="#94a3b8">设计原则：AI 只诊断、不越权 · 所有写操作经 8 层守卫校验 · 数据仅存本地</text>
+</svg>

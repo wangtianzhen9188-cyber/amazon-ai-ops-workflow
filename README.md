@@ -34,6 +34,12 @@ scripts/start-desktop.cmd
 http://127.0.0.1:<实际端口>/
 ```
 
+## 系统架构
+
+![系统架构图](docs/assets/architecture.svg)
+
+> 核心设计原则：**AI 只诊断、不越权**。所有"写操作"必须通过 8 层确定性规则守卫，数据 100% 本地存储。更多模块级说明见 [`docs/CODE-ARCHITECTURE.md`](docs/CODE-ARCHITECTURE.md)。
+
 ## 工作流
 
 1. 紫鸟连接：配置客户端路径、端口、公司名、用户名和自动化成员密码。
