@@ -1,0 +1,44 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+dist/
+output/
+outputs/
+tsconfig.tsbuildinfo
+
+# ---- 环境与密钥 ----
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ---- 敏感：浏览器登录态 / 密钥（绝对不可发布）----
+.amazon-workflow-profile/
+.app-profile/
+
+# ---- 数据与运行时产物 ----
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# ---- 日志 ----
+*.log
+logs/
+*.err.log
+
+# ---- 临时文件 ----
+tmp_*.js
+tmp_*.ts
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# ---- 个人工具与本地业务文件（勿发布）----
+xlsx_region_mark/
+tests/*.md
+tests/*.png
+tests/import_feishu_skill_wiki.ps1

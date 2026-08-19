@@ -1,0 +1,21 @@
+$ErrorActionPreference = 'Stop'
+
+$root = Split-Path -Parent $PSScriptRoot
+$node = 'C:\Program Files\nodejs\node.exe'
+$script = Join-Path $PSScriptRoot 'claude-aigcfox-proxy.mjs'
+$log = Join-Path $root 'claude-aigcfox-proxy.log'
+$err = Join-Path $root 'claude-aigcfox-proxy.err.log'
+
+$env:AIGCFOX_API_KEY = 'sk-58e2b04ce2c27a93380e69491de6bc4de5f06af2775a288cfa1a871746407896'
+$env:AIGCFOX_BASE_URL = 'https://api.aigcfox.net/v1'
+$env:AIGCFOX_MODEL = 'gpt-5.5'
+$env:CLAUDE_PROXY_MODEL = 'claude-sonnet-4-5'
+$env:CLAUDE_AIGCFOX_PROXY_HOST = '127.0.0.1'
+$env:CLAUDE_AIGCFOX_PROXY_PORT = '48217'
+
+$existingListener = Get-NetTCPConnection -LocalAddress $env:CLAUDE_AIGCFOX_PROXY_HOST -LocalPort ([int]$env:CLAUDE_AIGCFOX_PROXY_PORT) -State Listen -ErrorAction SilentlyContinue
+if ($existingListener) {
+  exit 0
+}
+
+Start-Process -FilePath $node -ArgumentList @($script) -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError $err
